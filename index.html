@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Phạm Hà Phương | Nhập môn Công nghệ số</title>
+  <meta name="description" content="Portfolio học tập của Phạm Hà Phương – hành trình 6 tuần khám phá Nhập môn Công nghệ số và Ứng dụng AI tại Đại học Ngoại Ngữ - ĐHQGHN." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      /* === Sunrise Bloom Palette === */
+      --p-peach:      #FFD6CC;   /* soft peach */
+      --p-peach-dk:   #F4896B;   /* vibrant coral */
+      --p-rose:       #FFB3C6;   /* blush rose */
+      --p-rose-dk:    #E8749A;   /* deep rose */
+      --p-sky:        #C3E8FF;   /* sky blue */
+      --p-sky-dk:     #5BADDE;   /* bright sky */
+      --p-lemon:      #FFF3C4;   /* soft lemon */
+      --p-lemon-dk:   #F5CC3B;   /* golden lemon */
+      --p-lavender:   #E8D5F7;   /* lavender mist */
+      --p-lavender-dk:#9B6DC9;   /* deep lavender */
+      --p-mint:       #C8F7E8;   /* mint fresh */
+      --p-mint-dk:    #3BBFA0;   /* teal mint */
+
+      --cream:        #FFFAF8;
+      --white:        #ffffff;
+      --text:         #3D2B1F;
+      --text-light:   #7A4F3A;
+      --text-muted:   #B08070;
+
+      --shadow-sm:    0 2px 16px rgba(244, 137, 107, 0.10);
+      --shadow-md:    0 6px 32px rgba(244, 137, 107, 0.16);
+      --shadow-lg:    0 16px 56px rgba(244, 137, 107, 0.22);
+
+      --radius:       22px;
+      --radius-sm:    12px;
+      --transition:   0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== DECORATIVE BLOBS ===== */
+    .blob-bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    }
+    .blob-bg span {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.42;
+      mix-blend-mode: multiply;
+    }
+    .blob-bg .b1 { width:650px; height:650px; background:var(--p-peach);    top:-120px;  left:-180px; animation: blobDrift 15s ease-in-out infinite alternate; }
+    .blob-bg .b2 { width:520px; height:520px; background:var(--p-sky);      top:25%;     right:-130px; animation: blobDrift 18s ease-in-out infinite alternate-reverse; }
+    .blob-bg .b3 { width:480px; height:480px; background:var(--p-rose);     bottom:-90px;left:20%;   animation: blobDrift 13s ease-in-out infinite alternate; }
+    .blob-bg .b4 { width:370px; height:370px; background:var(--p-lemon);    bottom:20%;  right:10%;  animation: blobDrift 16s ease-in-out infinite alternate-reverse; }
+    .blob-bg .b5 { width:300px; height:300px; background:var(--p-lavender); top:60%;     left:5%;    animation: blobDrift 20s ease-in-out infinite alternate; }
+    @keyframes blobDrift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(50px,40px) scale(1.12); }
+    }
+
+    /* ===== FLOATING SPARKLES ===== */
+    .sparkles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .sparkle {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkleFly linear infinite;
+    }
+    @keyframes sparkleFly {
+      0%   { opacity:0; transform: translateY(0px) scale(0); }
+      15%  { opacity:1; transform: translateY(-15px) scale(1); }
+      85%  { opacity:0.7; }
+      100% { opacity:0; transform: translateY(-100vh) scale(0.3) translateX(60px); }
+    }
+
+    /* ===== CURSOR GLOW ===== */
+    .cursor-glow {
+      position: fixed; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,137,107,0.12) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: 0.08s linear;
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255, 250, 248, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(244, 137, 107, 0.2);
+      padding: 0 2.5rem;
+      height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 20px rgba(244,137,107,0.08);
+      transition: var(--transition);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-logo .logo-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--p-peach-dk);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.7; }
+    }
+    .nav-links { display: flex; gap: 0.3rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-size: 0.87rem;
+      font-weight: 500;
+      padding: 0.42rem 1rem;
+      border-radius: 50px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: linear-gradient(135deg, var(--p-peach), var(--p-rose));
+      color: #3D2B1F;
+      transform: translateY(-1px);
+    }
+    .nav-progress {
+      position: absolute; bottom: 0; left: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--p-peach-dk), var(--p-rose-dk), var(--p-sky-dk));
+      transition: width 0.1s linear;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 5rem;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(255,255,255,0.85);
+      border: 1.5px solid var(--p-peach-dk);
+      border-radius: 50px;
+      padding: 0.45rem 1.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--p-peach-dk);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.7s ease both;
+      box-shadow: 0 4px 16px rgba(244,137,107,0.15);
+    }
+    .hero-badge-icon { animation: spin 8s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-avatar-wrapper {
+      position: relative;
+      margin: 0 auto 2rem;
+      width: 150px; height: 150px;
+      animation: fadeInDown 0.85s ease 0.1s both;
+    }
+    .hero-avatar {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--p-peach), var(--p-rose), var(--p-sky));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      box-shadow: 0 0 0 10px rgba(244,137,107,0.15), 0 0 0 20px rgba(244,137,107,0.07);
+      animation: avatarFloat 3s ease-in-out 1s infinite alternate;
+    }
+    @keyframes avatarFloat {
+      from { transform: translateY(0); box-shadow: 0 0 0 10px rgba(244,137,107,0.15), 0 0 0 20px rgba(244,137,107,0.07); }
+      to   { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(244,137,107,0.25), 0 0 0 20px rgba(244,137,107,0.10); }
+    }
+    .hero-avatar-ring {
+      position: absolute; inset: -12px;
+      border-radius: 50%;
+      border: 2px dashed rgba(244,137,107,0.35);
+      animation: ringRotate 20s linear infinite;
+    }
+    @keyframes ringRotate { to { transform: rotate(360deg); } }
+    .hero-avatar-ring::before, .hero-avatar-ring::after {
+      content: '✦';
+      position: absolute; font-size: 0.7rem; color: var(--p-peach-dk);
+    }
+    .hero-avatar-ring::before { top: 4px; left: 50%; transform: translateX(-50%); }
+    .hero-avatar-ring::after  { bottom: 4px; left: 50%; transform: translateX(-50%); }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, #c0503a, #e8749a, #5badde);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.12;
+      margin-bottom: 0.7rem;
+      animation: fadeInUp 0.85s ease 0.2s both;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+      animation: fadeInUp 0.85s ease 0.3s both;
+    }
+    .hero-school {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.85s ease 0.4s both;
+    }
+    .hero-school strong { color: var(--text); font-weight: 600; }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 0.7rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.85s ease 0.5s both;
+    }
+    .hero-tag {
+      padding: 0.42rem 1.15rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1.5px solid;
+      transition: var(--transition);
+      cursor: default;
+      backdrop-filter: blur(4px);
+    }
+    .hero-tag:hover { transform: translateY(-3px) scale(1.04); box-shadow: var(--shadow-sm); }
+    .hero-tag.t-peach   { background: rgba(255,214,204,0.7); border-color: var(--p-peach-dk);    color: #a04030; }
+    .hero-tag.t-rose    { background: rgba(255,179,198,0.7); border-color: var(--p-rose-dk);     color: #993065; }
+    .hero-tag.t-sky     { background: rgba(195,232,255,0.7); border-color: var(--p-sky-dk);      color: #1f6b9a; }
+    .hero-tag.t-lemon   { background: rgba(255,243,196,0.7); border-color: var(--p-lemon-dk);    color: #8a6800; }
+    .hero-tag.t-lavender{ background: rgba(232,213,247,0.7); border-color: var(--p-lavender-dk); color: #6b3fa0; }
+    .hero-tag.t-mint    { background: rgba(200,247,232,0.7); border-color: var(--p-mint-dk);     color: #1a7a60; }
+
+    .scroll-hint {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: fadeInUp 1s ease 0.9s both;
+      color: var(--text-muted); font-size: 0.78rem;
+    }
+    .scroll-arrow {
+      width: 32px; height: 32px;
+      border: 2px solid var(--p-peach-dk);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--p-peach-dk);
+      animation: bounceDown 2s ease-in-out infinite;
+      font-size: 0.9rem;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 5.5rem 2rem; max-width: 1120px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--p-peach-dk);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .section-title em { color: var(--p-peach-dk); font-style: italic; }
+    .section-desc {
+      margin-top: 0.9rem;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.75;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { padding-top: 5rem; padding-bottom: 5rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; align-items: start; }
+    .about-card {
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(244, 137, 107, 0.2);
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--p-peach-dk), var(--p-rose-dk));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .about-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); background: rgba(255,255,255,0.88); }
+    .about-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .about-card p, .about-card li { color: var(--text-light); font-size: 0.92rem; line-height: 1.8; }
+    .about-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .about-card li { display: flex; align-items: flex-start; gap: 0.6rem; }
+    .about-card li::before { content: '◆'; color: var(--p-peach-dk); font-size: 0.55rem; margin-top: 5px; flex-shrink: 0; }
+
+    /* Rubric table */
+    .rubric-card {
+      grid-column: 1 / -1;
+      background: rgba(255,255,255,0.65); backdrop-filter: blur(14px);
+      border-radius: var(--radius); padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(244,137,107,0.2);
+      overflow-x: auto; transition: var(--transition);
+    }
+    .rubric-card:hover { box-shadow: var(--shadow-md); }
+    .rubric-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--text);
+      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;
+    }
+    .rubric-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .rubric-table th {
+      background: linear-gradient(135deg, var(--p-peach), var(--p-rose));
+      color: var(--text); padding: 0.85rem 1.1rem; text-align: left; font-weight: 600;
+      white-space: nowrap;
+    }
+    .rubric-table th:first-child { border-radius: 12px 0 0 0; }
+    .rubric-table th:last-child  { border-radius: 0 12px 0 0; }
+    .rubric-table td {
+      padding: 0.78rem 1.1rem; border-bottom: 1px solid rgba(244,137,107,0.15);
+      color: var(--text-light); vertical-align: top;
+    }
+    .rubric-table tr:nth-child(even) td { background: rgba(244,137,107,0.05); }
+    .rubric-table tr:last-child td:first-child { border-radius: 0 0 0 12px; }
+    .rubric-table tr:last-child td:last-child  { border-radius: 0 0 12px 0; }
+    .score-badge {
+      display: inline-block; padding: 0.2rem 0.65rem; border-radius: 50px;
+      background: linear-gradient(135deg, var(--p-peach), var(--p-rose));
+      color: #8a3020; font-weight: 700; font-size: 0.85rem;
+    }
+
+    /* ===== WEEK CARDS ===== */
+    #weeks { padding-top: 5rem; padding-bottom: 5rem; }
+    .weeks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 2rem; }
+    .week-card {
+      background: rgba(255,255,255,0.72); backdrop-filter: blur(10px);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden;
+      border: 1px solid rgba(244,137,107,0.2); transition: var(--transition);
+      cursor: default; position: relative;
+    }
+    .week-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-lg);
+    }
+    .week-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+      border: 2px solid transparent; transition: var(--transition); pointer-events: none;
+    }
+    .week-card:hover::after { border-color: var(--week-accent, var(--p-peach-dk)); }
+
+    .week-header {
+      padding: 1.6rem 1.8rem 1.3rem;
+      background: linear-gradient(135deg, var(--week-bg1, var(--p-peach)), var(--week-bg2, var(--p-rose)));
+      display: flex; align-items: center; gap: 1.1rem; position: relative; overflow: hidden;
+    }
+    .week-header::before {
+      content: ''; position: absolute; width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.22); top: -70px; right: -50px;
+    }
+    .week-header::after {
+      content: ''; position: absolute; width: 100px; height: 100px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); bottom: -40px; left: -20px;
+    }
+    .week-number-badge {
+      background: rgba(255,255,255,0.92); border-radius: 16px; width: 58px; height: 58px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,0.08); z-index: 1;
+    }
+    .week-number-badge .wn-label { font-size: 0.58rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .week-number-badge .wn-num   { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; color: var(--text); line-height: 1; }
+
+    .week-header-text { flex: 1; min-width: 0; z-index: 1; }
+    .week-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text); margin-bottom: 0.3rem; line-height: 1.3; }
+    .week-subtitle { font-size: 0.78rem; color: var(--text-light); }
+
+    .week-body { padding: 1.5rem 1.8rem 0; }
+    .week-desc { font-size: 0.87rem; color: var(--text-light); line-height: 1.75; margin-bottom: 1.1rem; }
+    .week-tasks { list-style: none; margin-bottom: 1rem; }
+    .week-tasks li {
+      font-size: 0.82rem; color: var(--text-light); padding: 0.32rem 0;
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      border-bottom: 1px dashed rgba(244,137,107,0.2);
+    }
+    .week-tasks li:last-child { border-bottom: none; }
+    .week-tasks li .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--week-accent, var(--p-peach-dk));
+      margin-top: 5px; flex-shrink: 0;
+    }
+
+    .gallery-strip {
+      display: flex; gap: 7px; overflow-x: auto; padding: 1rem 1.8rem;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin; scrollbar-color: var(--p-peach-dk) transparent;
+    }
+    .gallery-strip::-webkit-scrollbar { height: 4px; }
+    .gallery-strip::-webkit-scrollbar-thumb { background: var(--p-peach-dk); border-radius: 2px; }
+    .gallery-strip img {
+      width: 95px; height: 75px; object-fit: cover; border-radius: 10px; flex-shrink: 0;
+      scroll-snap-align: start; cursor: pointer; transition: var(--transition); border: 2px solid transparent;
+    }
+    .gallery-strip img:hover { border-color: var(--week-accent, var(--p-peach-dk)); transform: scale(1.06); }
+    .no-images { padding: 1rem 1.8rem; font-size: 0.82rem; color: var(--text-muted); font-style: italic; }
+
+    .week-footer { padding: 1rem 1.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .image-count { font-size: 0.77rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+
+    .view-btn {
+      font-size: 0.79rem; font-weight: 600; color: var(--week-accent, var(--p-peach-dk));
+      background: none; border: 1.5px solid var(--week-accent, var(--p-peach-dk));
+      border-radius: 50px; padding: 0.38rem 1.1rem; cursor: pointer; transition: var(--transition);
+      font-family: inherit;
+    }
+    .view-btn:hover { background: var(--week-accent, var(--p-peach-dk)); color: white; transform: translateY(-1px); }
+
+    .add-photo-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; background: none;
+      border: 1.5px dashed var(--week-accent, var(--p-peach-dk)); border-radius: 10px;
+      padding: 0.42rem 1rem; font-size: 0.79rem; font-weight: 500;
+      color: var(--week-accent, var(--p-peach-dk)); cursor: pointer; transition: var(--transition);
+      font-family: inherit; margin: 0 1.8rem 1rem;
+    }
+    .add-photo-btn:hover { background: rgba(255,255,255,0.9); transform: scale(1.02); }
+    .hidden-file-input { display: none; }
+
+    .report-area {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.7rem 1.8rem 0.9rem;
+      border-top: 1px dashed rgba(244,137,107,0.25);
+    }
+    .report-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,250,248,0.85));
+      border: 1.5px solid var(--week-accent, var(--p-peach-dk)); border-radius: 50px;
+      padding: 0.4rem 1.1rem; font-size: 0.78rem; font-weight: 600;
+      color: var(--week-accent, var(--p-peach-dk)); text-decoration: none; transition: var(--transition);
+      cursor: pointer; box-shadow: 0 2px 10px rgba(244,137,107,0.12);
+    }
+    .report-btn:hover {
+      background: linear-gradient(135deg, var(--week-accent, var(--p-peach-dk)), var(--p-rose-dk));
+      color: white; border-color: transparent;
+      transform: translateY(-2px); box-shadow: 0 6px 20px rgba(244,137,107,0.3);
+    }
+
+    /* ===== TIMELINE (new!) ===== */
+    #timeline { padding-top: 5rem; padding-bottom: 5rem; }
+    .timeline-wrap { position: relative; max-width: 760px; margin: 0 auto; }
+    .timeline-line {
+      position: absolute; left: 28px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--p-peach-dk), var(--p-rose-dk), var(--p-sky-dk), var(--p-mint-dk));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      display: flex; gap: 1.8rem; margin-bottom: 2.2rem; position: relative;
+    }
+    .timeline-dot {
+      width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      background: rgba(255,255,255,0.9);
+      border: 2.5px solid var(--tl-accent, var(--p-peach-dk));
+      box-shadow: 0 4px 16px rgba(244,137,107,0.15);
+      transition: var(--transition);
+      z-index: 1;
+    }
+    .timeline-item:hover .timeline-dot { transform: scale(1.1); box-shadow: 0 8px 24px rgba(244,137,107,0.3); }
+    .timeline-content {
+      flex: 1; background: rgba(255,255,255,0.72); backdrop-filter: blur(10px);
+      border-radius: var(--radius); padding: 1.5rem 1.8rem;
+      border: 1px solid rgba(244,137,107,0.18);
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+      position: relative;
+    }
+    .timeline-item:hover .timeline-content { box-shadow: var(--shadow-md); background: rgba(255,255,255,0.9); }
+    .timeline-content::before {
+      content: ''; position: absolute; left: -8px; top: 20px;
+      width: 14px; height: 14px; background: rgba(255,255,255,0.85);
+      border-left: 1px solid rgba(244,137,107,0.18); border-bottom: 1px solid rgba(244,137,107,0.18);
+      transform: rotate(45deg); border-radius: 2px;
+    }
+    .timeline-week-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--tl-accent, var(--p-peach-dk));
+      margin-bottom: 0.4rem;
+    }
+    .timeline-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--text); margin-bottom: 0.5rem; }
+    .timeline-content p { font-size: 0.87rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ===== SUMMARY ===== */
+    #summary { padding-top: 5rem; padding-bottom: 5rem; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+    .summary-card {
+      background: rgba(255,255,255,0.65); backdrop-filter: blur(14px);
+      border-radius: var(--radius); padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(244,137,107,0.2);
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .summary-card::before {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(244,137,107,0.1), transparent 70%);
+    }
+    .summary-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .summary-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .summary-card p, .summary-card li { font-size: 0.9rem; color: var(--text-light); line-height: 1.8; }
+    .summary-card ul { list-style: none; }
+    .summary-card li { padding: 0.28rem 0; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .summary-card li::before { content: '🌸'; font-size: 0.85rem; flex-shrink: 0; }
+
+    .skills-wrap { grid-column: 1 / -1; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .skill-pill {
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem; font-size: 0.85rem; font-weight: 500; color: var(--text);
+      display: flex; align-items: center; gap: 0.7rem; transition: var(--transition);
+      border: 1.5px solid rgba(244,137,107,0.2);
+      background: rgba(255,255,255,0.7);
+    }
+    .skill-pill:hover { transform: translateY(-3px) translateX(2px); box-shadow: var(--shadow-sm); background: rgba(255,255,255,0.95); }
+    .skill-pill .sp-icon { font-size: 1.4rem; }
+    .skill-pill .sp-name { font-weight: 600; font-size: 0.82rem; color: var(--text); }
+    .skill-pill .sp-sub  { font-size: 0.75rem; color: var(--text-muted); }
+
+    .future-card {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(255,214,204,0.5), rgba(195,232,255,0.5));
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius); padding: 2rem 2.5rem;
+      box-shadow: var(--shadow-sm); border: 1px solid rgba(244,137,107,0.2);
+      transition: var(--transition);
+    }
+    .future-card:hover { box-shadow: var(--shadow-md); }
+    .future-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--text); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+    .future-card p { font-size: 0.92rem; color: var(--text-light); line-height: 1.8; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: linear-gradient(135deg, var(--p-peach), var(--p-rose), var(--p-sky));
+      text-align: center; padding: 3.5rem 2rem; margin-top: 5rem;
+      position: relative; overflow: hidden;
+    }
+    footer::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent);
+    }
+    footer > * { position: relative; z-index: 1; }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #3D2B1F; margin-bottom: 0.5rem; font-weight: 600; }
+    footer p { font-size: 0.88rem; color: #5a3525; line-height: 1.9; }
+    .heart { color: var(--p-rose-dk); animation: heartBeat 1.5s ease-in-out infinite; display: inline-block; }
+    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+    .footer-links { display: flex; justify-content: center; gap: 1rem; margin-top: 1.2rem; flex-wrap: wrap; }
+    .footer-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 50px; padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 500;
+      color: #5a3525; text-decoration: none; transition: var(--transition);
+    }
+    .footer-link:hover { background: rgba(255,255,255,0.8); transform: translateY(-2px); }
+
+    /* ===== LIGHTBOX ===== */
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(60,20,20,0.92); backdrop-filter: blur(12px);
+      flex-direction: column; align-items: center; justify-content: center; padding: 2rem;
+    }
+    #lightbox.open { display: flex; animation: lbFadeIn 0.3s ease; }
+    @keyframes lbFadeIn { from { opacity:0; } to { opacity:1; } }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.8rem;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50%; width: 46px; height: 46px;
+      cursor: pointer; color: white; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover { background: var(--p-rose-dk); }
+    .lightbox-week-title { position: absolute; top: 1.6rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.9); font-weight: 500; font-size: 0.9rem; white-space: nowrap; }
+    .lightbox-main { display: flex; align-items: center; gap: 1.5rem; max-width: 960px; width: 100%; }
+    .lb-arrow {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 50%;
+      width: 50px; height: 50px; cursor: pointer; color: white; font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--transition);
+    }
+    .lb-arrow:hover { background: var(--p-rose-dk); }
+    #lightbox-img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 18px; flex: 1; animation: fadeInScale 0.25s ease; }
+    @keyframes fadeInScale { from { opacity:0; transform: scale(0.9); } to { opacity:1; transform: scale(1); } }
+    .lightbox-thumbnails { display: flex; gap: 8px; margin-top: 1.2rem; overflow-x: auto; max-width: 100%; padding-bottom: 6px; }
+    .lightbox-thumbnails img { width: 64px; height: 50px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.5; border: 2px solid transparent; transition: var(--transition); flex-shrink: 0; }
+    .lightbox-thumbnails img.active { opacity: 1; border-color: var(--p-peach-dk); }
+    .lightbox-thumbnails img:hover { opacity: 0.8; }
+    #lightbox-counter { color: rgba(255,255,255,0.5); font-size: 0.82rem; margin-top: 0.7rem; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInDown { from { opacity:0; transform: translateY(-24px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeInUp   { from { opacity:0; transform: translateY(24px);  } to { opacity:1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left  { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible  { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(30px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ===== BACK TO TOP ===== */
+    #backToTop {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--p-peach-dk), var(--p-rose-dk));
+      border: none; color: white; font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(244,137,107,0.35);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); opacity: 0; pointer-events: none;
+      transform: translateY(10px);
+    }
+    #backToTop.show { opacity: 1; pointer-events: all; transform: translateY(0); }
+    #backToTop:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 10px 28px rgba(244,137,107,0.45); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .summary-grid, .skills-grid { grid-template-columns: 1fr; }
+      .timeline-line { left: 22px; }
+      .timeline-dot { width: 46px; height: 46px; font-size: 1.1rem; }
+      .lightbox-main { gap: 0.6rem; }
+      .lb-arrow { width: 38px; height: 38px; font-size: 1.1rem; }
+      .future-card, .skills-wrap { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- DECORATIVE BLOBS -->
+<div class="blob-bg">
+  <span class="b1"></span>
+  <span class="b2"></span>
+  <span class="b3"></span>
+  <span class="b4"></span>
+  <span class="b5"></span>
+</div>
+
+<!-- SPARKLES -->
+<div class="sparkles" id="sparklesContainer"></div>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">Hà Phương <div class="logo-dot"></div></a>
+  <div class="nav-links">
+    <a href="#about"    id="nav-about">Giới thiệu</a>
+    <a href="#weeks"    id="nav-weeks">6 Tuần học</a>
+    <a href="#timeline" id="nav-timeline">Hành trình</a>
+    <a href="#summary"  id="nav-summary">Tổng kết</a>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span class="hero-badge-icon">✿</span> Portfolio học tập · 2026</div>
+  <div class="hero-avatar-wrapper">
+    <div class="hero-avatar">🌸</div>
+    <div class="hero-avatar-ring"></div>
+  </div>
+  <h1 class="hero-name">Phạm Hà Phương</h1>
+  <p class="hero-sub">Sinh viên Đại học Ngoại Ngữ – ĐHQGHN</p>
+  <p class="hero-school">
+    <strong>MSV: 25040180</strong> &nbsp;·&nbsp; Nhập môn Công nghệ số và Ứng dụng AI
+  </p>
+
+  <div class="hero-tags">
+    <span class="hero-tag t-peach">🗂️ Quản lý tệp</span>
+    <span class="hero-tag t-sky">🔍 Tìm kiếm thông tin</span>
+    <span class="hero-tag t-rose">✍️ Prompt Engineering</span>
+    <span class="hero-tag t-lemon">🤝 Hợp tác trực tuyến</span>
+    <span class="hero-tag t-lavender">🎨 Sáng tạo với AI</span>
+    <span class="hero-tag t-mint">🤖 AI có trách nhiệm</span>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Khám phá</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-label">✦ Về Portfolio</span>
+    <h2 class="section-title">Hành trình <em>6 tuần</em> học tập</h2>
+    <p class="section-desc">
+      Portfolio này ghi lại toàn bộ quá trình học tập, thực hành và khám phá của tôi trong môn học
+      <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</strong>.
+    </p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card reveal-left">
+      <h3>🎯 Mục tiêu môn học</h3>
+      <ul>
+        <li>Nắm vững kỹ năng quản lý tệp & thư mục hiệu quả</li>
+        <li>Thành thạo tìm kiếm và đánh giá thông tin học thuật</li>
+        <li>Ứng dụng Prompt Engineering vào học tập & nghiên cứu</li>
+        <li>Khai thác công cụ hợp tác trực tuyến cho dự án nhóm</li>
+        <li>Sử dụng AI tạo sinh để sáng tạo nội dung số</li>
+        <li>Hiểu và thực hành đạo đức khi sử dụng AI</li>
+      </ul>
+    </div>
+
+    <div class="about-card reveal-right">
+      <h3>📋 Thông tin Portfolio</h3>
+      <ul>
+        <li><strong>Họ tên:</strong> Phạm Hà Phương</li>
+        <li><strong>Mã SV:</strong> 25040180</li>
+        <li><strong>Trường:</strong> Đại học Ngoại Ngữ - ĐHQGHN</li>
+        <li><strong>Môn học:</strong> Nhập môn Công nghệ số và Ứng dụng AI</li>
+        <li><strong>Số tuần:</strong> 6 tuần học & thực hành</li>
+        <li><strong>Hình thức:</strong> Portfolio trực tuyến</li>
+      </ul>
+    </div>
+
+    <div class="rubric-card reveal">
+      <h3>📊 Rubric đánh giá</h3>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Tiêu chí</th>
+            <th>Điểm tối đa</th>
+            <th>Mô tả Mức 4 (Xuất sắc)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Thiết kế Portfolio</td><td><span class="score-badge">3</span></td><td>Thiết kế sáng tạo, độc đáo; tích hợp đa phương tiện; tối ưu trải nghiệm người dùng.</td></tr>
+          <tr><td>2</td><td>Tuần 1 – Quản lý tệp</td><td><span class="score-badge">1</span></td><td>Cấu trúc khoa học; quy tắc đặt tên sáng tạo; thể hiện hiểu biết sâu sắc.</td></tr>
+          <tr><td>3</td><td>Tuần 2 – Tìm kiếm</td><td><span class="score-badge">1</span></td><td>Sử dụng linh hoạt toán tử; phân tích sâu sắc về chiến lược tìm kiếm.</td></tr>
+          <tr><td>4</td><td>Tuần 3 – Viết Prompt</td><td><span class="score-badge">1</span></td><td>Áp dụng thành thạo Prompt Engineering; so sánh sâu cơ chế hoạt động AI.</td></tr>
+          <tr><td>5</td><td>Tuần 4 – Hợp tác nhóm</td><td><span class="score-badge">1</span></td><td>Tích hợp tính năng nâng cao; mô tả chi tiết cách tối ưu hoá quy trình nhóm.</td></tr>
+          <tr><td>6</td><td>Tuần 5 – Sáng tạo AI</td><td><span class="score-badge">1</span></td><td>Sản phẩm rất chuyên nghiệp, sáng tạo; thể hiện khả năng tận dụng tối đa AI.</td></tr>
+          <tr><td>7</td><td>Tuần 6 – AI có trách nhiệm</td><td><span class="score-badge">1</span></td><td>Bộ nguyên tắc chi tiết; tư duy phản biện cao; đề xuất giải pháp đạo đức.</td></tr>
+          <tr><td>8</td><td>Tổng kết & Đánh giá</td><td><span class="score-badge">1</span></td><td>Phân tích sâu sắc sự trưởng thành và cách áp dụng kỹ năng trong tương lai.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKS -->
+<section id="weeks">
+  <div class="section-header reveal">
+    <span class="section-label">✦ Nhật ký học tập</span>
+    <h2 class="section-title">6 Tuần <em>thực hành</em></h2>
+    <p class="section-desc">Nhấn vào từng tuần để xem chi tiết và tải xuống bài tập tương ứng.</p>
+  </div>
+  <div class="weeks-grid" id="weeksGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header reveal">
+    <span class="section-label">✦ Lộ trình</span>
+    <h2 class="section-title">Hành trình <em>từng bước</em></h2>
+    <p class="section-desc">Những cột mốc đáng nhớ trong 6 tuần khám phá công nghệ số.</p>
+  </div>
+  <div class="timeline-wrap" id="timelineWrap">
+    <div class="timeline-line"></div>
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="section-header reveal">
+    <span class="section-label">✦ Tổng kết</span>
+    <h2 class="section-title">Nhìn lại <em>hành trình</em></h2>
+    <p class="section-desc">Những gì tôi đã học, đã trải nghiệm và mang theo sau 6 tuần.</p>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card reveal-left">
+      <h3>🌱 Những gì tôi đã học</h3>
+      <ul>
+        <li>Tổ chức tệp & thư mục khoa học, nhất quán</li>
+        <li>Kỹ năng tìm kiếm nâng cao (site:, filetype:, "...")</li>
+        <li>Viết Prompt theo cấu trúc vai trò–bối cảnh–yêu cầu</li>
+        <li>Cộng tác nhóm qua các nền tảng trực tuyến hiệu quả</li>
+        <li>Sáng tạo nội dung số với các công cụ AI tạo sinh</li>
+        <li>Nhận thức về đạo đức & trách nhiệm khi dùng AI</li>
+      </ul>
+    </div>
+
+    <div class="summary-card reveal-right">
+      <h3>💡 Bài học kinh nghiệm</h3>
+      <ul>
+        <li>Câu hỏi rõ ràng → AI cho kết quả tốt hơn nhiều</li>
+        <li>Tổ chức trước, thực hiện sau – tiết kiệm thời gian</li>
+        <li>Tìm kiếm có chiến lược quan trọng hơn tìm nhiều</li>
+        <li>Hợp tác online cần quy tắc & phân công minh bạch</li>
+        <li>AI là công cụ – con người làm chủ và chịu trách nhiệm</li>
+      </ul>
+    </div>
+
+    <div class="skills-wrap reveal">
+      <div class="skills-grid">
+        <div class="skill-pill">
+          <span class="sp-icon">🗂️</span>
+          <div><div class="sp-name">Quản lý dữ liệu</div><div class="sp-sub">Cấu trúc & đặt tên</div></div>
+        </div>
+        <div class="skill-pill">
+          <span class="sp-icon">🔍</span>
+          <div><div class="sp-name">Tìm kiếm nâng cao</div><div class="sp-sub">Toán tử & chiến lược</div></div>
+        </div>
+        <div class="skill-pill">
+          <span class="sp-icon">✍️</span>
+          <div><div class="sp-name">Prompt Engineering</div><div class="sp-sub">Giao tiếp với AI</div></div>
+        </div>
+        <div class="skill-pill">
+          <span class="sp-icon">🤝</span>
+          <div><div class="sp-name">Hợp tác trực tuyến</div><div class="sp-sub">Công cụ & quy trình</div></div>
+        </div>
+        <div class="skill-pill">
+          <span class="sp-icon">🎨</span>
+          <div><div class="sp-name">Sáng tạo AI</div><div class="sp-sub">Nội dung số</div></div>
+        </div>
+        <div class="skill-pill">
+          <span class="sp-icon">⚖️</span>
+          <div><div class="sp-name">Đạo đức AI</div><div class="sp-sub">Trách nhiệm & tư duy</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="future-card reveal">
+      <h3>🚀 Định hướng tương lai</h3>
+      <p>
+        Sau khoá học này, tôi nhận ra rằng việc sử dụng công nghệ một cách thông minh, có trách nhiệm
+        và sáng tạo là kỹ năng không thể thiếu trong thời đại số. Với nền tảng ngôn ngữ từ Đại học Ngoại Ngữ,
+        tôi sẽ tận dụng các công cụ AI để nâng cao năng lực ngoại ngữ, dịch thuật và nghiên cứu học thuật,
+        đồng thời luôn giữ tư duy phản biện, đạo đức trong mọi ứng dụng công nghệ.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Phạm Hà Phương</div>
+  <p>Portfolio Nhập môn Công nghệ số · Đại học Ngoại Ngữ – ĐHQGHN · 2026</p>
+  <p style="margin-top:0.5rem;">Được tạo với <span class="heart">♥</span> và niềm đam mê khám phá</p>
+  <div class="footer-links">
+    <a href="#hero" class="footer-link">↑ Về đầu trang</a>
+    <a href="#weeks" class="footer-link">📚 Bài tập</a>
+    <a href="#summary" class="footer-link">🌸 Tổng kết</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lightbox-close" id="lbClose" title="Đóng (Esc)">✕</button>
+  <div class="lightbox-week-title" id="lbWeekTitle"></div>
+  <div class="lightbox-main">
+    <button class="lb-arrow" id="lbPrev" title="Ảnh trước">‹</button>
+    <img id="lightbox-img" src="" alt="Ảnh phóng to" />
+    <button class="lb-arrow" id="lbNext" title="Ảnh tiếp theo">›</button>
+  </div>
+  <div class="lightbox-thumbnails" id="lbThumbs"></div>
+  <div id="lightbox-counter"></div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" title="Về đầu trang" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ===== WEEK DATA ===== */
+const WEEKS = [
+  {
+    id: 1,
+    title: "Quản lý tệp và thư mục",
+    subtitle: "Tổ chức & đặt tên khoa học",
+    desc: "Xây dựng cấu trúc thư mục logic, đặt tên tệp theo quy tắc nhất quán và thực hành quản lý dữ liệu hiệu quả trên máy tính.",
+    tasks: ["Tạo cấu trúc thư mục nhiều cấp theo chủ đề", "Áp dụng quy tắc đặt tên tệp chuẩn hoá", "Thực hành sao lưu & quản lý phiên bản"],
+    images: [],
+    reports: [{ label: "📄 Bài tập Tuần 1", file: "Bài 1.docx" }],
+    bg1: "#FFD6CC", bg2: "#FFB3C6", accent: "#F4896B",
+    emoji: "🗂️",
+    tlDesc: "Học cách tổ chức dữ liệu khoa học – nền tảng cho mọi công việc số hiệu quả.",
+  },
+  {
+    id: 2,
+    title: "Tìm kiếm thông tin học thuật",
+    subtitle: "Toán tử nâng cao & tư duy phê phán",
+    desc: "Sử dụng các toán tử tìm kiếm nâng cao để tra cứu chính xác, so sánh nguồn và đánh giá độ tin cậy của thông tin học thuật.",
+    tasks: ["Sử dụng toán tử site:, filetype:, intitle:", "So sánh kết quả từ nhiều nguồn khác nhau", "Đánh giá độ tin cậy & trích dẫn đúng cách"],
+    images: [],
+    reports: [{ label: "📄 Bài tập Tuần 2", file: "Bài 2.pdf" }],
+    bg1: "#C3E8FF", bg2: "#E8D5F7", accent: "#5BADDE",
+    emoji: "🔍",
+    tlDesc: "Nắm vững nghệ thuật tìm kiếm thông tin – biết chọn lọc và đánh giá nguồn.",
+  },
+  {
+    id: 3,
+    title: "Viết Prompt hiệu quả",
+    subtitle: "Nghệ thuật giao tiếp với AI",
+    desc: "Thực hành viết prompt theo cấu trúc rõ ràng và cải tiến qua nhiều vòng lặp để nhận được phản hồi tối ưu từ các mô hình AI.",
+    tasks: ["Viết prompt ban đầu & cải tiến lặp lại", "So sánh chất lượng phản hồi các phiên bản", "Phân tích cơ chế hoạt động của AI"],
+    images: [],
+    reports: [{ label: "📄 Bài tập Tuần 3", file: "Bài 3.pdf" }],
+    bg1: "#FFB3C6", bg2: "#FFF3C4", accent: "#E8749A",
+    emoji: "✍️",
+    tlDesc: "Khám phá Prompt Engineering – chìa khoá để 'nói chuyện' hiệu quả với trí tuệ nhân tạo.",
+  },
+  {
+    id: 4,
+    title: "Hợp tác trực tuyến",
+    subtitle: "Công cụ số & làm việc nhóm",
+    desc: "Ứng dụng các công cụ quản lý dự án và cộng tác online để lên kế hoạch, phân công nhiệm vụ và theo dõi tiến độ nhóm hiệu quả.",
+    tasks: ["Tạo không gian làm việc nhóm trực tuyến", "Phân công nhiệm vụ & theo dõi tiến độ", "Họp trực tuyến và ghi chép biên bản"],
+    images: [],
+    reports: [{ label: "📄 Bài tập Tuần 4", file: "Bài 4.pdf" }],
+    bg1: "#C8F7E8", bg2: "#C3E8FF", accent: "#3BBFA0",
+    emoji: "🤝",
+    tlDesc: "Thực hành cộng tác số – học cách làm việc nhóm hiệu quả trong kỷ nguyên số.",
+  },
+  {
+    id: 5,
+    title: "Sáng tạo nội dung với AI",
+    subtitle: "Ứng dụng AI tạo sinh",
+    desc: "Sử dụng các công cụ AI tạo sinh để hỗ trợ sáng tạo nội dung số, từ văn bản đến hình ảnh, tối ưu hoá chất lượng sản phẩm.",
+    tasks: ["Lên ý tưởng sáng tạo có sự hỗ trợ của AI", "Tạo sinh và chỉnh sửa nội dung đa phương tiện", "Xuất sản phẩm số hoàn chỉnh"],
+    images: [],
+    reports: [{ label: "📄 Bài tập Tuần 5", file: "Bài 5.pdf" }],
+    bg1: "#E8D5F7", bg2: "#FFD6CC", accent: "#9B6DC9",
+    emoji: "🎨",
+    tlDesc: "Sáng tạo cùng AI – biến ý tưởng thành sản phẩm số với sự hỗ trợ của công nghệ.",
+  },
+  {
+    id: 6,
+    title: "AI có trách nhiệm",
+    subtitle: "Đạo đức & nguyên tắc sử dụng AI",
+    desc: "Xây dựng bộ nguyên tắc cá nhân khi sử dụng AI, phân tích các rủi ro tiềm ẩn và đề xuất giải pháp sử dụng AI có trách nhiệm.",
+    tasks: ["Xây dựng bộ nguyên tắc sử dụng AI cá nhân", "Phân tích các rủi ro & thách thức của AI", "Đề xuất giải pháp sử dụng AI an toàn & đạo đức"],
+    images: [],
+    reports: [{ label: "📄 Bài tập Tuần 6", file: "Bài 6.pdf" }],
+    bg1: "#FFF3C4", bg2: "#C8F7E8", accent: "#F5CC3B",
+    emoji: "⚖️",
+    tlDesc: "Tư duy về AI có trách nhiệm – đặt ra những câu hỏi quan trọng về tương lai công nghệ.",
+  }
+];
+
+const extraImages = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
+
+/* ===== RENDER WEEKS ===== */
+function renderWeeks() {
+  const grid = document.getElementById('weeksGrid');
+  grid.innerHTML = '';
+  WEEKS.forEach((week, idx) => {
+    const card = document.createElement('div');
+    card.className = 'week-card reveal';
+    card.id = `week-card-${week.id}`;
+    card.style.setProperty('--week-bg1', week.bg1);
+    card.style.setProperty('--week-bg2', week.bg2);
+    card.style.setProperty('--week-accent', week.accent);
+    card.style.transitionDelay = `${idx * 0.08}s`;
+
+    const allImgs = [...week.images, ...extraImages[week.id]];
+    const imgCount = allImgs.length;
+
+    const stripHTML = imgCount > 0
+      ? `<div class="gallery-strip" id="strip-${week.id}">
+          ${allImgs.map((src, i) => `<img src="${src}" onclick="openLightbox(${idx}, ${i})" alt="Ảnh tuần ${week.id}" />`).join('')}
+         </div>`
+      : `<p class="no-images" id="no-img-${week.id}">📄 Tuần này bao gồm báo cáo văn bản (PDF)</p>`;
+
+    card.innerHTML = `
+      <div class="week-header">
+        <div class="week-number-badge">
+          <span class="wn-label">Tuần</span>
+          <span class="wn-num">${week.id}</span>
+        </div>
+        <div class="week-header-text">
+          <div class="week-title">${week.emoji} ${week.title}</div>
+          <div class="week-subtitle">${week.subtitle}</div>
+        </div>
+      </div>
+      <div class="week-body">
+        <p class="week-desc">${week.desc}</p>
+        <ul class="week-tasks">
+          ${week.tasks.map(t => `<li><span class="dot"></span>${t}</li>`).join('')}
+        </ul>
+      </div>
+      ${stripHTML}
+      <div class="report-area">
+        ${week.reports.map(r => `<a class="report-btn" href="${encodeURI(r.file)}" download><span>⬇️</span>${r.label}</a>`).join('')}
+      </div>
+      <button class="add-photo-btn" onclick="document.getElementById('upload-${week.id}').click()">📷 Thêm ảnh minh hoạ</button>
+      <input type="file" accept="image/*" multiple class="hidden-file-input" id="upload-${week.id}" onchange="handleUpload(event, ${week.id})" />
+      <div class="week-footer">
+        <span class="image-count" id="count-${week.id}">📷 ${imgCount > 0 ? imgCount + ' ảnh minh hoạ' : 'Báo cáo văn bản'}</span>
+        ${imgCount > 0 ? `<button class="view-btn" onclick="openLightbox(${idx}, 0)">Xem tất cả →</button>` : `<span id="viewbtn-${week.id}"></span>`}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* ===== RENDER TIMELINE ===== */
+const TL_ACCENTS = ["#F4896B","#5BADDE","#E8749A","#3BBFA0","#9B6DC9","#F5CC3B"];
+function renderTimeline() {
+  const wrap = document.getElementById('timelineWrap');
+  const line = wrap.querySelector('.timeline-line');
+  WEEKS.forEach((week, i) => {
+    const item = document.createElement('div');
+    item.className = 'timeline-item reveal';
+    item.style.transitionDelay = `${i * 0.1}s`;
+    item.style.setProperty('--tl-accent', TL_ACCENTS[i]);
+    item.innerHTML = `
+      <div class="timeline-dot" style="border-color:${TL_ACCENTS[i]}">${week.emoji}</div>
+      <div class="timeline-content">
+        <span class="timeline-week-tag" style="color:${TL_ACCENTS[i]}">✦ Tuần ${week.id}</span>
+        <h3>${week.title}</h3>
+        <p>${week.tlDesc}</p>
+      </div>
+    `;
+    wrap.appendChild(item);
+  });
+}
+
+/* ===== UPLOAD HANDLER ===== */
+function handleUpload(event, weekId) {
+  const files = Array.from(event.target.files);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      extraImages[weekId].push(e.target.result);
+      renderWeeks();
+      setTimeout(initReveal, 50);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ===== LIGHTBOX ===== */
+let lbWeekIndex = 0;
+let lbImgIndex  = 0;
+
+function openLightbox(weekIdx, imgIdx) {
+  lbWeekIndex = weekIdx;
+  lbImgIndex  = imgIdx;
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderLightbox() {
+  const week = WEEKS[lbWeekIndex];
+  const imgs = [...week.images, ...extraImages[week.id]];
+  if (!imgs.length) return;
+  document.getElementById('lightbox-img').src = imgs[lbImgIndex];
+  document.getElementById('lbWeekTitle').textContent = `✿ Tuần ${week.id}: ${week.title}`;
+  document.getElementById('lightbox-counter').textContent = `${lbImgIndex + 1} / ${imgs.length}`;
+  document.getElementById('lbThumbs').innerHTML = imgs.map((s, i) =>
+    `<img src="${s}" class="${i === lbImgIndex ? 'active' : ''}" onclick="jumpLb(${i})" alt="thumb" />`
+  ).join('');
+}
+
+function jumpLb(i) { lbImgIndex = i; renderLightbox(); }
+function lbNext() {
+  const len = [...WEEKS[lbWeekIndex].images, ...extraImages[WEEKS[lbWeekIndex].id]].length;
+  lbImgIndex = (lbImgIndex + 1) % len; renderLightbox();
+}
+function lbPrev() {
+  const len = [...WEEKS[lbWeekIndex].images, ...extraImages[WEEKS[lbWeekIndex].id]].length;
+  lbImgIndex = (lbImgIndex - 1 + len) % len; renderLightbox();
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.getElementById('lbNext').addEventListener('click', lbNext);
+document.getElementById('lbPrev').addEventListener('click', lbPrev);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'ArrowRight') lbNext();
+    if (e.key === 'ArrowLeft') lbPrev();
+  }
+});
+
+/* ===== SCROLL REVEAL ===== */
+let observer;
+function initReveal() {
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+}
+
+/* ===== SCROLL PROGRESS + ACTIVE NAV ===== */
+function updateScroll() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const pct = Math.min(100, (scrollTop / docHeight) * 100);
+  document.getElementById('navProgress').style.width = pct + '%';
+
+  // Back to top
+  const btt = document.getElementById('backToTop');
+  if (scrollTop > 500) btt.classList.add('show');
+  else btt.classList.remove('show');
+
+  // Active nav
+  const sections = ['about', 'weeks', 'timeline', 'summary'];
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    const link = document.getElementById('nav-' + id);
+    if (!el || !link) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= 100 && rect.bottom >= 100) link.classList.add('active');
+    else link.classList.remove('active');
+  });
+}
+window.addEventListener('scroll', updateScroll, { passive: true });
+
+/* ===== CURSOR GLOW ===== */
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top  = e.clientY + 'px';
+});
+
+/* ===== SPARKLES ===== */
+function spawnSparkles() {
+  const container = document.getElementById('sparklesContainer');
+  const colors = ['#FFD6CC','#FFB3C6','#C3E8FF','#FFF3C4','#E8D5F7','#C8F7E8'];
+  for (let i = 0; i < 30; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.style.left    = Math.random() * 100 + 'vw';
+    sp.style.top     = Math.random() * 100 + 'vh';
+    sp.style.width   = (4 + Math.random() * 6) + 'px';
+    sp.style.height  = sp.style.width;
+    sp.style.background = colors[Math.floor(Math.random() * colors.length)];
+    sp.style.animationDuration = (6 + Math.random() * 12) + 's';
+    sp.style.animationDelay   = (Math.random() * 10) + 's';
+    container.appendChild(sp);
+  }
+}
+
+/* ===== INIT ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderWeeks();
+  renderTimeline();
+  setTimeout(initReveal, 120);
+  spawnSparkles();
+});
+</script>
+</body>
+</html>
